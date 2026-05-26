@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Zahra Ali — Data science, AI and product</title>
-<meta content="Zahra Ali, data science and astrophysics student. Product, AI, engineering and a live sky over Calgary." name="description"/>
+<meta content="Zahra Ali builds AI products, from weed detection on prairie farms to gravitational-wave signal detection. Data Science &amp; Astrophysics, University of Calgary." name="description"/>
 <meta content="Zahra Ali — Data science, AI and product" property="og:title"/>
 <meta content="AI products and research, from prairie farm fields to the edge of space." property="og:description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -246,7 +246,7 @@ h3.group{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,46p
 </div>
 </div>
 <div class="legend">
-<p>The gold stars connect the work I have done so far. The sky behind them follows the real night over Calgary.</p>
+<p>The gold stars are my roles and projects, joined in the order I did them. Together they make the Big Dipper, which never sets over Calgary.</p>
 <p>Behind them is tonight's real sky over Calgary. Scroll to move through the night, and move your cursor to bend starlight. <a href="#sky-how">How it works</a></p>
 </div>
 </section>
@@ -262,7 +262,17 @@ h3.group{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,46p
 <h3>An AI prototype has to be useful, measurable and economical.</h3>
 <p class="lede">Building a Copilot agent for employee upskilling, and cutting its inference cost without losing sight of quality.</p><div class="nums">
 <div class="num"><b>3×</b><span>lower model cost per token</span></div>
-</div><ul class="tags"><li>RAG</li><li>Distillation</li><li>LLM evaluation</li><li>Azure AI Foundry</li></ul>
+</div><ul class="tags"><li>RAG</li><li>Distillation</li><li>LLM evaluation</li><li>Azure AI Foundry</li></ul><details class="more"><summary><span class="closed">read the full story</span><span class="opened">show less</span></summary><div class="more-body"><div class="story">
+<div><h4>What</h4><p>Built a Copilot agent prototype for employee upskilling, plus the evaluation framework Product and Engineering used to judge it.</p></div>
+<div><h4>Why</h4><p>The problem wasn't just generating an answer. It was making the answer worth its latency and cost, and giving the team a way to tell whether improvements were real.</p></div>
+<div><h4>How</h4><p>Used retrieval-augmented generation for grounding and distillation-based fine-tuning for behaviour. Optimized prompts and model routing in Azure AI Foundry, and defined quality, latency and reliability metrics with Product and Engineering.</p></div>
+</div><ol aria-label="How the system fits together" class="flow">
+<li><b>Employee need</b><span>A question about upskilling</span></li>
+<li><b>Retrieval</b><span>Relevant material into context</span></li>
+<li><b>Model strategy</b><span>RAG plus distillation-based tuning</span></li>
+<li><b>Prompts &amp; routing</b><span>Spend compute where it adds value</span></li>
+<li><b>Evaluation</b><span>Quality, latency, reliability</span></li>
+</ol><p class="took"><b>What I took forward:</b> I now think about inference cost and evaluation from the start of a project, instead of treating them as things to fix once the prototype works.</p></div></details>
 </div>
 </article>
 <article class="project" id="imagineers">
@@ -273,7 +283,17 @@ h3.group{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,46p
 <div class="num"><b>600+</b><span>users on the platform</span></div>
 <div class="num"><b>+45%</b><span>improvement in assessment scores</span></div>
 <div class="num"><b>250+</b><span>university students in the bootcamp</span></div>
-</div><ul class="tags"><li>Product strategy</li><li>Accessibility</li><li>RAG</li><li>Teaching</li></ul>
+</div><ul class="tags"><li>Product strategy</li><li>Accessibility</li><li>RAG</li><li>Teaching</li></ul><details class="more"><summary><span class="closed">read the full story</span><span class="opened">show less</span></summary><div class="more-body"><div class="story">
+<div><h4>What</h4><p>Owned product strategy, market research and competitive analysis for a gamified learning platform, and led a six-week agentic AI bootcamp.</p></div>
+<div><h4>Why</h4><p>Educational software has two jobs that are easy to confuse: getting people to participate, and helping them actually learn. We held ourselves to the second.</p></div>
+<div><h4>How</h4><p>Used telemetry and specialist feedback to launch a RAG assistant, prioritized accessible UX for ADHD learners with design and marketing, and presented roadmaps, insights and KPIs to senior stakeholders.</p></div>
+</div><ol aria-label="How the system fits together" class="flow">
+<li><b>Learning platform</b><span>Gamified learning and assessment</span></li>
+<li><b>Product signals</b><span>Telemetry and specialist feedback</span></li>
+<li><b>Accessible AI</b><span>RAG assistant and UX priorities</span></li>
+<li><b>Stakeholders</b><span>Roadmap, insights, KPIs</span></li>
+<li><b>Education</b><span>Six-week agentic AI bootcamp</span></li>
+</ol><p class="took"><b>What I took forward:</b> usage numbers and learning outcomes often told different stories. I learned to keep them separate when deciding what went on the roadmap.</p></div></details>
 </div>
 </article>
 <article class="project" id="csa">
@@ -284,7 +304,17 @@ h3.group{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,46p
 <div class="num"><b>70%</b><span>less manual telemetry triage</span></div>
 <div class="num"><b>~6 hrs</b><span>saved every week</span></div>
 <div class="num"><b>12+</b><span>anomalies surfaced</span></div>
-</div><ul class="tags"><li>Anomaly detection</li><li>Multisensor data</li><li>Time series</li><li>Research</li></ul>
+</div><ul class="tags"><li>Anomaly detection</li><li>Multisensor data</li><li>Time series</li><li>Research</li></ul><details class="more"><summary><span class="closed">read the full story</span><span class="opened">show less</span></summary><div class="more-body"><div class="story">
+<div><h4>What</h4><p>Built an AI anomaly-detection tool for GB-scale balloon telemetry: IMU, GPS, pressure and temperature streams.</p></div>
+<div><h4>Why</h4><p>Sensors don't always behave identically, and researchers were reviewing intervals by hand to tell useful observations from suspicious ones.</p></div>
+<div><h4>How</h4><p>Defined reliability thresholds and compute trade-offs with two scientists, so the cost of false alarms and missed anomalies shaped the design. Then extended monitoring to a second sensor array.</p></div>
+</div><ol aria-label="How the system fits together" class="flow">
+<li><b>Sensor streams</b><span>IMU, GPS, pressure, temperature</span></li>
+<li><b>Quality checks</b><span>Identify suspicious measurements</span></li>
+<li><b>Anomaly tool</b><span>Surface high-priority intervals</span></li>
+<li><b>Scientist review</b><span>Weigh evidence and thresholds</span></li>
+<li><b>Monitoring</b><span>Extended across two arrays</span></li>
+</ol><p class="took"><b>What I took forward:</b> making the detector more sensitive wasn't automatically better, because every extra flag was something a scientist had to spend time checking.</p></div></details>
 </div>
 </article>
 <article class="project" id="hussain">
@@ -295,7 +325,17 @@ h3.group{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,46p
 <div class="num"><b>230+</b><span>people served by the program</span></div>
 <div class="num"><b>+76%</b><span>allocation accuracy</span></div>
 <div class="num"><b>+45%</b><span>outreach efficiency</span></div>
-</div><ul class="tags"><li>SQL</li><li>Apache Spark</li><li>Dashboards</li><li>Forecasting</li></ul>
+</div><ul class="tags"><li>SQL</li><li>Apache Spark</li><li>Dashboards</li><li>Forecasting</li></ul><details class="more"><summary><span class="closed">read the full story</span><span class="opened">show less</span></summary><div class="more-body"><div class="story">
+<div><h4>What</h4><p>Architected a SQL and Apache Spark pipeline joining donation inventory with distribution data, plus predictive tools and dashboards for planners.</p></div>
+<div><h4>Why</h4><p>Inventory shows what's available; distribution shows what's already gone out. With the two in separate places, getting winter supplies to the right part of the city was guesswork.</p></div>
+<div><h4>How</h4><p>Built one shared view of both, then turned it into dashboards the outreach team could use at the moment of allocation, and measured whether the decisions improved.</p></div>
+</div><ol aria-label="How the system fits together" class="flow">
+<li><b>Donations</b><span>What's available</span></li>
+<li><b>Distribution</b><span>Where resources went</span></li>
+<li><b>SQL + Spark</b><span>One consolidated view</span></li>
+<li><b>Predictions</b><span>Support resource planning</span></li>
+<li><b>Dashboards</b><span>Inform outreach allocation</span></li>
+</ol><p class="took"><b>What I took forward:</b> the pipeline itself was fairly simple. Most of the value came from getting the right information in front of the people deciding where supplies went, and then checking whether it helped.</p></div></details>
 </div>
 </article>
 </div>
