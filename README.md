@@ -25,7 +25,7 @@ If you'd rather use a different repository name (for example `portfolio`), the s
 ## Editing
 
 - **Text:** everything is plain HTML in `index.html`. Search for a phrase and change it.
-- **Résumé:** when the PDF is ready, add it as `resume.pdf` and a link next to LinkedIn and GitHub in the contact section.
+- **Résumé:** replace `zahra-ali-resume.pdf` with a new version (same file name) and every link keeps working.
 - **Colors:** they're defined at the top of `assets/styles.css` (`--gold`, `--ink`, and so on).
 - **Constellation:** the star positions are in the `wide` and `narrow` arrays in the script at the bottom. There's one star per project, in date order.
 
