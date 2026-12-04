@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buried Signals — Zahra Ali</title>
+<meta name="description" content="How quiet can a signal get before a detector gives up on it? Four detection methods compared on real LIGO noise.">
+<meta property="og:title" content="Buried Signals — Zahra Ali">
+<meta property="og:description" content="How quiet can a signal get before a detector gives up on it? Four detection methods compared on real LIGO noise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="twilight"></div></div>
+<canvas id="chart" aria-hidden="true"></canvas>
+<a class="clock" href="../index.html#sky-how" aria-label="Sky clock: time in Calgary and the sun's altitude. Select to learn how the sky works."><span data-live="time">–</span><span class="lab">Calgary</span><span>Sun <span data-live="sun">–</span></span></a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="../index.html">Zahra Ali</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">menu</button>
+    <nav aria-label="Main">
+      <ul id="site-menu">
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#work">Projects</a></li>
+        <li><a href="../index.html#toolkit">Toolkit</a></li>
+        <li><a href="../index.html#education">Education</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="case">
+<div class="wrap">
+  <div class="case-head">
+    <a class="back" href="../index.html#work">back to projects</a>
+    <p class="case-kicker">Independent research in machine learning and deep learning, November 2026</p>
+    <h1>Buried Signals</h1>
+    <p class="lede">How quiet can a signal get before a detector gives up on it? I injected synthetic chirps into real LIGO detector noise and compared four ways of finding them, including what happens when the signal doesn't look like what the detector expects.</p>
+    <div class="case-links">
+      <a class="repo" href="https://github.com/zahraaliDSA/buried-signals"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>view the code on GitHub</a>
+      <a class="repo" href="https://github.com/zahraaliDSA/buried-signals/blob/main/buried_signals_experiment.ipynb">open the notebook</a>
+      <a class="repo" href="https://gwosc.org/events/GW150914/">data: LIGO open science</a>
+    </div>
+    <div class="nums">
+      <div class="num"><b>4</b><span>detection methods compared</span></div>
+      <div class="num"><b>460</b><span>held-out test windows of real detector noise</span></div>
+      <div class="num"><b>83.9%</b><span>matched-filter recovery at signal strength 8</span></div>
+      <div class="num"><b>59.8%</b><span>the same filter on unfamiliar chirp shapes</span></div>
+    </div>
+  </div>
+
+  <section class="case-sec">
+    <h2>The question</h2>
+    <div class="prose">
+      <p>Gravitational-wave detectors record mostly noise. A real signal from merging black holes is a faint "chirp" that rises in frequency, and it's buried in that noise. Every method for finding it carries assumptions about what a real signal looks like.</p>
+      <p>Beyond which method finds the most signals, I wanted to see <strong>how each one fails</strong>: at what signal strength it stops noticing, what it costs in false alarms, and what happens when the signal's shape changes.</p>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <h2>What I did</h2>
+    <div class="prose">
+      <p>This was an independent project. I designed the experiment, built the data pipeline, trained and calibrated the four detectors, ran the stress test and wrote up the limits. Everything is reproducible from the code in the repository.</p>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <h2>Data and setup</h2>
+    <div class="prose">
+      <ol>
+        <li><strong>Real noise.</strong> 4,096 seconds of public Hanford (H1) strain from the GW150914 release, sampled at 4,096 Hz and downsampled to 1,024 Hz. I excluded the known event itself and any bad-quality intervals.</li>
+        <li><strong>Cleaning.</strong> A 35–350 Hz bandpass to cut low-frequency seismic noise, then whitening, using a noise spectrum estimated from the training windows only so nothing leaked from the test set.</li>
+        <li><strong>Splits.</strong> Two-second windows, grouped into independent eight-second blocks so neighbouring windows couldn't end up on both sides of a split: 900 for training, 320 for calibration and 460 for testing.</li>
+        <li><strong>Signals.</strong> Tapered chirps sweeping from 45–80 Hz up to 210–315 Hz over 0.5–0.95 seconds, injected at six strengths: whitened signal-to-noise ratios (SNR) of 4, 6, 8, 10, 12 and 16.</li>
+        <li><strong>Detectors.</strong> The four methods in the table below.</li>
+        <li><strong>Thresholds.</strong> Each detector's threshold was set so that 5% of the calibration noise windows exceeded it.</li>
+      </ol>
+      <div class="table-wrap"><table class="data-table text-table">
+        <thead><tr><th>Detector</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr><td>Matched filter</td><td>6 template pairs (3 durations × 2 end frequencies), scanned across each window. The physics baseline; no training.</td></tr>
+          <tr><td>Logistic regression</td><td>A linear classifier, the simplest learned baseline.</td></tr>
+          <tr><td>Random forest</td><td>140 trees.</td></tr>
+          <tr><td>Small CNN</td><td>Two convolutional layers on spectrograms, trained for 6 epochs.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <h2>Key decisions</h2>
+    <div class="prose">
+      <h3>Real detector noise instead of simulated noise</h3>
+      <p>Simulated Gaussian noise would have been cleaner and easier. But real detector noise has glitches and drifts that idealized noise doesn't, and a benchmark on clean noise would flatter every method. I wanted the methods tested on what a detector actually records.</p>
+      <h3>Synthetic chirps instead of physical merger waveforms</h3>
+      <p>Generating my own chirps gave me full control over signal strength and shape, which is what the question needed. The cost is that these aren't real general-relativity waveforms, so the results don't transfer directly to real searches. I've tried to say that clearly everywhere the results appear.</p>
+      <p class="field-note"><span>field note</span><q>the controlled injections let me ask how recovery changes without pretending to have discovered a new event.</q></p>
+      <h3>A stress test with shapes none of the detectors expected</h3>
+      <p>For the stress test, I made the chirps longer (0.95–1.3 seconds instead of 0.5–0.95) and made their frequency sweep much steeper. None of the four detectors had been trained or tuned on that shape, including the matched filter's templates.</p>
+      <h3>One threshold rule for every detector</h3>
+      <p>Setting every threshold at 5% on calibration noise kept things simple and consistent. In hindsight, it also meant the four detectors ended up at slightly different false-alarm rates on the test noise, from 5.4% to 9.6%. So the recovery numbers below aren't a perfectly fair ranking, and fixing that is the first thing I'd change.</p>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <h2>Results</h2>
+    <div class="prose">
+      <figure class="case-fig">
+        <img src="../assets/figures/detection_efficiency.svg" alt="Line chart of recovery fraction against signal strength for four detectors, from SNR 4 to 16. Matched filter and CNN rise fastest, reaching about 96% at SNR 10; logistic regression rises slowest.">
+        <figcaption>Share of injected chirps each detector recovered, on 460 held-out windows of real detector noise.</figcaption>
+      </figure>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Detector</th><th>SNR 4</th><th>6</th><th>8</th><th>10</th><th>12</th><th>16</th><th>False alarms on test noise</th></tr></thead>
+        <tbody>
+          <tr><td>Matched filter</td><td>14.3%</td><td>41.7%</td><td class="hi">83.9%</td><td>96.5%</td><td>99.6%</td><td>100%</td><td>9.6%</td></tr>
+          <tr><td>Small CNN</td><td>16.3%</td><td>38.0%</td><td class="hi">72.6%</td><td>96.3%</td><td>99.3%</td><td>100%</td><td>8.5%</td></tr>
+          <tr><td>Random forest</td><td>10.7%</td><td>23.3%</td><td class="hi">51.7%</td><td>80.2%</td><td>92.6%</td><td>98.7%</td><td>5.4%</td></tr>
+          <tr><td>Logistic regression</td><td>13.0%</td><td>18.9%</td><td class="hi">30.4%</td><td>45.2%</td><td>62.4%</td><td>88.7%</td><td>7.8%</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>At SNR 4, every method recovers only 11–16% of signals, barely above its own false-alarm rate. At that strength they're close to guessing.</li>
+        <li>SNR 6 to 10 is where the methods separate. The matched filter and the CNN climb fastest; logistic regression is still at 62.4% by SNR 12.</li>
+      </ul>
+      <h3>When the signal changes shape</h3>
+      <figure class="case-fig">
+        <img src="../assets/figures/unfamiliar_waveforms.svg" alt="Bar chart at SNR 8 comparing familiar and unfamiliar chirps. Matched filter falls from 83.9% to 59.8%; CNN falls from 72.6% to 43.0%.">
+        <figcaption>Recovery at SNR 8 for familiar chirps versus the longer, steeper unfamiliar ones.</figcaption>
+      </figure>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Detector</th><th>Familiar, SNR 8</th><th>Unfamiliar, SNR 8</th><th>Familiar, SNR 12</th><th>Unfamiliar, SNR 12</th></tr></thead>
+        <tbody>
+          <tr><td>Matched filter</td><td>83.9%</td><td class="hi">59.8%</td><td>99.6%</td><td>98.5%</td></tr>
+          <tr><td>Small CNN</td><td>72.6%</td><td class="hi">43.0%</td><td>99.3%</td><td>85.4%</td></tr>
+          <tr><td>Random forest</td><td>51.7%</td><td class="hi">26.5%</td><td>92.6%</td><td>58.5%</td></tr>
+          <tr><td>Logistic regression</td><td>30.4%</td><td class="hi">21.3%</td><td>62.4%</td><td>38.7%</td></tr>
+        </tbody>
+      </table></div>
+      <p>Every method lost ground on the unfamiliar shapes, including the physics baseline. What I found most interesting is what happens when the signal gets louder: at SNR 12, the matched filter recovers almost all of the unfamiliar chirps (98.5%), but the CNN only gets back to 85.4% and the random forest to 58.5%. Louder signals rescued the template bank much more than the learned models.</p>
+      <p class="field-note"><span>field note</span><q>i expected the learned detector to have a blind spot. turns out a physics-based template bank does too when its templates don't cover the signal.</q></p>
+
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <h2>What this doesn't show</h2>
+    <div class="prose">
+      <ul>
+        <li>The false-alarm numbers are fractions of two-second noise windows, not the false-alarm rates a real gravitational-wave search reports per year of observing.</li>
+        <li>The detectors weren't compared at the same false-alarm rate, so the recovery numbers aren't a strict ranking.</li>
+        <li>The signals are simplified chirps, not physical black-hole merger waveforms.</li>
+        <li>It uses one detector and one stretch of noise.</li>
+        <li>It's a methods benchmark. It doesn't claim to find any new mergers.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <h2>What I'd do next</h2>
+    <div class="prose">
+      <ol>
+        <li><strong>Compare at matched false-alarm rates.</strong> Fix the false-alarm rate on held-out noise, or plot full ROC curves with uncertainty intervals, before ranking anything on recovery.</li>
+        <li><strong>Use real physics.</strong> Swap the chirps for physically generated merger waveforms across masses and spins, and add the second detector (Livingston) with coincidence and time-slide background estimates.</li>
+        <li><strong>Test other conditions.</strong> Repeat across other observing periods and noise conditions, and bootstrap by independent time blocks.</li>
+      </ol>
+      <p>The same question applies well beyond astronomy. Any monitoring system, from fraud detection to AI quality checks, has a point where it stops noticing, and it can look great right up until the inputs change.</p>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <h2>Run it yourself</h2>
+    <div class="prose">
+      <pre class="cmd">python -m venv .venv
+pip install -r requirements.txt
+python scripts/buried_signals.py</pre>
+      <p>You'll need the 4,096-second H1 file from the <a href="https://gwosc.org/events/GW150914/">GW150914 release</a>, saved as <code>data/raw/H-H1_LOSC_4_V2-1126257414-4096.hdf5</code>. The full instructions are in the <a href="https://github.com/zahraaliDSA/buried-signals">repository README</a>. Built with Python, NumPy, SciPy, scikit-learn, PyTorch and Matplotlib.</p>
+    </div>
+  </section>
+
+  <div class="next-case">
+    <a href="../index.html#work"><span>back to</span>All projects</a>
+    <a href="the-observer-effect.html"><span>next case study</span>The Observer Effect</a>
+  </div>
+</div>
+</main>
+
+<script src="../assets/stars.js"></script>
+<script src="../assets/sky.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

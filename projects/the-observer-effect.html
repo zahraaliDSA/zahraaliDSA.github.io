@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Observer Effect — Zahra Ali</title>
+<meta name="description" content="Do two observers agree on what's strange in the same sky? A human-inspired rule versus an Isolation Forest on 7,848 simulated light curves.">
+<meta property="og:title" content="The Observer Effect — Zahra Ali">
+<meta property="og:description" content="Do two observers agree on what's strange in the same sky? A human-inspired rule versus an Isolation Forest on 7,848 simulated light curves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="twilight"></div></div>
+<canvas id="chart" aria-hidden="true"></canvas>
+<a class="clock" href="../index.html#sky-how" aria-label="Sky clock: time in Calgary and the sun's altitude. Select to learn how the sky works."><span data-live="time">–</span><span class="lab">Calgary</span><span>Sun <span data-live="sun">–</span></span></a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="../index.html">Zahra Ali</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">menu</button>
+    <nav aria-label="Main">
+      <ul id="site-menu">
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#work">Projects</a></li>
+        <li><a href="../index.html#toolkit">Toolkit</a></li>
+        <li><a href="../index.html#education">Education</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="case">
+<div class="wrap">
+  <div class="case-head">
+    <a class="back" href="../index.html#work">back to projects</a>
+    <p class="case-kicker">Independent research in unsupervised machine learning, November 2026</p>
+    <h1>The Observer Effect</h1>
+    <p class="lede">If two observers study the same changing sky, do they agree on what's strange? I compared a simple human-inspired rule with a statistical anomaly detector on 7,848 simulated light curves, then focused on the objects they disagreed about.</p>
+    <div class="case-links">
+      <a class="repo" href="https://github.com/zahraaliDSA/the-observer-effect"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>view the code on GitHub</a>
+      <a class="repo" href="https://github.com/zahraaliDSA/the-observer-effect/blob/main/observer_effect_experiment.ipynb">open the notebook</a>
+      <a class="repo" href="https://doi.org/10.5281/zenodo.2539456">data: PLAsTiCC</a>
+    </div>
+    <div class="nums">
+      <div class="num"><b>7,848</b><span>simulated objects, 1.42 million observations</span></div>
+      <div class="num"><b>281</b><span>made both observers' top-10% shortlists</span></div>
+      <div class="num"><b>1,008</b><span>were picked by only one observer</span></div>
+      <div class="num"><b>0.499</b><span>rank correlation between the two observers</span></div>
+    </div>
+  </div>
+
+  <section class="case-sec">
+    <h2>The question</h2>
+    <div class="prose">
+      <p>Sky surveys now record far more changing objects than anyone can look at. Something has to decide which ones get a second look, and that decision depends on how you define "unusual."</p>
+      <p>I built two observers with two different definitions and gave them the same sky. What I found most interesting was <strong>how differently they spent their attention</strong>.</p>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <h2>What I did</h2>
+    <div class="prose">
+      <p>This was an independent project. I engineered the features, built both observers, ran the comparisons and sensitivity checks, and analysed the disagreements. The code and the measured results are in the repository.</p>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <h2>Data and setup</h2>
+    <div class="prose">
+      <ol>
+        <li><strong>Data.</strong> The PLAsTiCC training release: 7,848 simulated objects with 1,421,705 observations across six passbands. The sampling is irregular, and every measurement comes with an uncertainty.</li>
+        <li><strong>Features.</strong> For each object: variability, slopes, brightness, sampling and passband features, scaled by measurement uncertainty where it made sense. Then log-scaling, median imputation and robust scaling.</li>
+        <li><strong>Observer A, the "perceptual" rule.</strong> A transparent score that favours big, sudden, obvious changes: a weighted sum of percentile ranks for peak signal-to-noise (0.20), the biggest jump (0.25), steep slopes (0.20), overall flux range (0.20) and how much the peak stands out (0.15).</li>
+        <li><strong>Observer B, the statistical model.</strong> An Isolation Forest (240 trees) on the full feature set. It flags objects that are unusual compared with the rest of the population, even when nothing dramatic happens in their light curve.</li>
+        <li><strong>Shortlists.</strong> Each observer picked its top 10%, 785 objects. The true classes were only used afterwards, to evaluate the picks, never to train anything.</li>
+      </ol>      <p class="field-note"><span>field note</span><q>basic challenge: a point that looks unusual might just be poorly sampled.</q></p>
+
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <h2>Key decisions</h2>
+    <div class="prose">
+      <h3>A transparent rule as the "human" observer</h3>
+      <p>I didn't run a study with real astronomers, so observer A is a proxy for visually obvious behaviour, not a measurement of human attention. What I gained is that every pick is explainable: if it flags an object, I can point at the light curve and say why.</p>
+      <p class="field-note"><span>field note</span><q>if this baseline notices something, i should be able to point to the curve and explain why.</q></p>
+      <h3>Choosing the main model before seeing results</h3>
+      <p>I fixed the raw-feature Isolation Forest as the main statistical observer in advance. A shape-focused Isolation Forest and a Local Outlier Factor model were only used as sensitivity checks. Otherwise it would have been easy to pick whichever model gave the most interesting story.</p>
+      <h3>Keeping the labels out of training</h3>
+      <p>PLAsTiCC comes with the true class of every object. I used those labels only to evaluate what each shortlist covered, so neither observer could be quietly tuned toward the answer.</p>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <h2>Results</h2>
+    <div class="prose">
+      <figure class="case-fig">
+        <img src="../assets/figures/observer_disagreement.svg" alt="Four boxes showing how the 7,848 objects split: 281 picked by both observers, 504 by the statistical observer only, 504 by the perceptual observer only, and 6,559 by neither.">
+        <figcaption>How the two top-10% shortlists overlapped.</figcaption>
+      </figure>
+      <p>Only <strong>281 objects</strong> made both shortlists, and 1,008 got attention from just one observer. The overall rank correlation was 0.499: related, but far from interchangeable. Two reasonable definitions of "unusual" sent you to very different objects.</p>
+      <h3>Change the features, change the shortlist</h3>
+      <figure class="case-fig">
+        <img src="../assets/figures/representation_ablation.svg" alt="Bar showing that 503 of the original 785 statistical picks, 64.1%, stayed on the shortlist after switching to shape-focused features.">
+        <figcaption>Overlap between the original statistical shortlist and one built on shape-focused features.</figcaption>
+      </figure>
+      <p>My hunch was that brightness was doing most of the work in the statistical rankings. So I rebuilt the model on shape-focused features, with less emphasis on absolute brightness. <strong>503 of the 785 picks (64.1%)</strong> survived. Across all objects, though, the correlation between anomaly score and brightness was only 0.158.</p>
+      <p class="field-note"><span>field note</span><q>i originally thought brightness was doing most of the work. changing the features definitely changed the rankings, but the evidence doesn't say brightness alone caused it. annoying, but also more interesting.</q></p>
+      <h3>What if you can only review a few?</h3>
+      <p>Finally, I asked a practical question: with room to inspect only a handful of objects, which shortlist covers the most kinds of object? There are 14 simulated classes.</p>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Objects reviewed</th><th>Perceptual</th><th>Statistical</th><th>Hybrid</th><th>Most disagreed-about</th></tr></thead>
+        <tbody>
+          <tr><td>50</td><td>11</td><td>5</td><td>11</td><td>6</td></tr>
+          <tr><td>100</td><td>11</td><td>8</td><td class="hi">12</td><td>7</td></tr>
+          <tr><td>200</td><td>11</td><td>10</td><td>12</td><td>12</td></tr>
+          <tr><td>500</td><td>12</td><td>12</td><td>13</td><td>13</td></tr>
+          <tr><td>785</td><td>13</td><td class="hi">14</td><td>13</td><td>14</td></tr>
+        </tbody>
+      </table></div>
+      <p>With small budgets, the perceptual and hybrid lists covered far more classes than the statistical one. By the full 785, the statistical list was the one covering all 14. So "which observer is better" depends heavily on how much review capacity you have.</p>
+      <p class="alt">One more thing in the outputs I want to dig into: at a 100-object budget, the statistical shortlist's median flux was about 1,270, compared with about 2.5 for the perceptual one. Brightness doesn't explain the rankings overall, but it may still matter at the very top of the list.</p>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <h2>What this doesn't show</h2>
+    <div class="prose">
+      <ul>
+        <li>The data is simulated, so this says nothing yet about real survey data.</li>
+        <li>The "perceptual" observer is a heuristic inspired by what people notice, not a measurement of real human attention.</li>
+        <li>Class coverage isn't a discovery rate. Every class here is already known.</li>
+        <li>The shape-focused version changed several features at once, so it can't isolate brightness as the cause.</li>
+        <li>A high anomaly score isn't evidence of a new kind of astronomical object.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <h2>What I'd do next</h2>
+    <div class="prose">
+      <ol>
+        <li><strong>Change one thing at a time.</strong> Remove one feature group per run, so the effect of brightness can actually be isolated.</li>
+        <li><strong>Bring in real people.</strong> Compare observer A with real ratings from astronomers, since it's only a proxy right now.</li>
+        <li><strong>Try real data.</strong> Run the same comparison on real survey light curves instead of simulations.</li>
+      </ol>
+      <p>This connects directly to product work. Any system that ranks things for limited human attention, like a review queue, a triage tool or a recommendation feed, is making a choice about what "worth looking at" means. Which evidence reaches the reviewer, and how varied the shortlist stays, are product decisions.</p>
+    </div>
+  </section>
+
+  <section class="case-sec">
+    <h2>Run it yourself</h2>
+    <div class="prose">
+      <pre class="cmd">python -m venv .venv
+pip install -r requirements.txt
+python scripts/observer_effect.py</pre>
+      <p>You'll need <code>plasticc_train_metadata.csv</code> and <code>plasticc_train_lightcurves.csv</code> from the <a href="https://zenodo.org/records/2539456">official PLAsTiCC release</a>, placed in <code>data/raw/</code>. The full instructions are in the <a href="https://github.com/zahraaliDSA/the-observer-effect">repository README</a>. Built with Python, pandas, NumPy, SciPy, scikit-learn and Matplotlib.</p>
+    </div>
+  </section>
+
+  <div class="next-case">
+    <a href="buried-signals.html"><span>previous case study</span>Buried Signals</a>
+    <a href="../index.html#work"><span>back to</span>All projects</a>
+  </div>
+</div>
+</main>
+
+<script src="../assets/stars.js"></script>
+<script src="../assets/sky.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
