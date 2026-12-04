@@ -277,9 +277,16 @@ pre.cmd{background:rgba(9,12,36,.72);border:1px solid var(--rule);border-radius:
 .star[data-side="nw2"] .lbl{left:auto;right:28px;top:auto;bottom:34px;transform:none;text-align:right}
 .meta .ml-type{display:block;margin-top:10px;color:var(--teal);font-size:14px;line-height:1.45}
 
-/* reading focus: the part you're reading stays sharp, the rest softly recedes */
-.focus-unit{transition:opacity .45s ease,filter .45s ease}
-.focus-unit.dim{opacity:.35;filter:blur(1.6px)}
-.focus-unit.dim:hover,.focus-unit.dim:focus-within{opacity:1;filter:none}
-@media (prefers-reduced-motion:reduce){.focus-unit{transition:none}}
-@media print{.focus-unit.dim{opacity:1;filter:none}}
+/* reading focus: gently soften neighbouring entries, keeping the reading area clear */
+.focus-unit{transition:opacity .42s ease,filter .42s ease,border-color .42s ease,box-shadow .42s ease}
+.reading-focus-ready .focus-unit{opacity:.42;filter:blur(1.15px)}
+.reading-focus-ready .focus-unit.is-focused,
+.reading-focus-ready .focus-unit:hover,
+.reading-focus-ready .focus-unit:focus-within{opacity:1;filter:none}
+.reading-focus-ready .project.is-focused{border-top-color:rgba(242,196,109,.65);box-shadow:inset 2px 0 0 rgba(242,196,109,.22)}
+@media (max-width:759px){.reading-focus-ready .focus-unit{opacity:.62;filter:blur(.5px)}}
+@media (prefers-reduced-motion:reduce){
+  .focus-unit{transition:none}
+  .reading-focus-ready .focus-unit{opacity:1;filter:none}
+}
+@media print{.reading-focus-ready .focus-unit{opacity:1;filter:none;box-shadow:none}}

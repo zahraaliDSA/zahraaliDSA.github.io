@@ -27,33 +27,51 @@
 
 })();
 
-// Reading focus: whichever block crosses the reading line stays sharp; the others soften.
+// Reading focus: the section nearest the reading line stays crisp.
+// Project rows and smaller toolkit/education blocks are handled separately.
 (() => {
   const units = [...document.querySelectorAll(
-    '#experience .sec-head, #work .sec-head, .project, #toolkit, #education, #sky-how, #contact')];
+    '#experience .sec-head, #experience .project, ' +
+    '#work .sec-head, #work .project, ' +
+    '#toolkit .sec-head, #toolkit .kit > div, ' +
+    '#education .sec-head, #education .two > div, ' +
+    '#sky-how .sec-head, #sky-how .how > div, #contact'
+  )];
   if (!units.length) return;
-  units.forEach(u => u.classList.add('focus-unit'));
   const hero = document.querySelector('.sky');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  units.forEach(unit => unit.classList.add('focus-unit'));
   let pending = false;
+
   function update() {
     pending = false;
-    const line = innerHeight * 0.45;
+    const readingLine = innerHeight * .46;
     const heroRect = hero && hero.getBoundingClientRect();
+    const readingContent = !heroRect || heroRect.bottom < readingLine;
+    document.documentElement.classList.toggle('reading-focus-ready', readingContent && !reduceMotion.matches);
+
     let active = null, best = Infinity;
-    if (!(heroRect && heroRect.top <= line && heroRect.bottom >= line)) {
-      for (const u of units) {
-        const r = u.getBoundingClientRect();
-        const d = r.top > line ? r.top - line : r.bottom < line ? line - r.bottom : 0;
-        if (d < best) { best = d; active = u; }
+    if (readingContent) {
+      for (const unit of units) {
+        const rect = unit.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > innerHeight) continue;
+        const distance = rect.top > readingLine ? rect.top - readingLine
+          : rect.bottom < readingLine ? readingLine - rect.bottom : 0;
+        if (distance < best) { best = distance; active = unit; }
       }
     }
-    units.forEach(u => u.classList.toggle('dim', u !== active));
+    units.forEach(unit => unit.classList.toggle('is-focused', unit === active));
   }
-  const request = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
+
+  const request = () => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(update);
+  };
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', request);
-  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', request));
-  // following a link (e.g. a star) focuses its target right away
   addEventListener('hashchange', request);
+  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', request));
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', request);
   update();
 })();
