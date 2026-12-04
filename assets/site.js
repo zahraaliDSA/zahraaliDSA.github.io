@@ -26,3 +26,34 @@
   });
 
 })();
+
+// Reading focus: whichever block crosses the reading line stays sharp; the others soften.
+(() => {
+  const units = [...document.querySelectorAll(
+    '#experience .sec-head, #work .sec-head, .project, #toolkit, #education, #sky-how, #contact')];
+  if (!units.length) return;
+  units.forEach(u => u.classList.add('focus-unit'));
+  const hero = document.querySelector('.sky');
+  let pending = false;
+  function update() {
+    pending = false;
+    const line = innerHeight * 0.45;
+    const heroRect = hero && hero.getBoundingClientRect();
+    let active = null, best = Infinity;
+    if (!(heroRect && heroRect.top <= line && heroRect.bottom >= line)) {
+      for (const u of units) {
+        const r = u.getBoundingClientRect();
+        const d = r.top > line ? r.top - line : r.bottom < line ? line - r.bottom : 0;
+        if (d < best) { best = d; active = u; }
+      }
+    }
+    units.forEach(u => u.classList.toggle('dim', u !== active));
+  }
+  const request = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', request);
+  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', request));
+  // following a link (e.g. a star) focuses its target right away
+  addEventListener('hashchange', request);
+  update();
+})();

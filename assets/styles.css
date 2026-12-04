@@ -276,3 +276,10 @@ pre.cmd{background:rgba(9,12,36,.72);border:1px solid var(--rule);border-radius:
 .viz.shot{max-width:760px}
 .star[data-side="nw2"] .lbl{left:auto;right:28px;top:auto;bottom:34px;transform:none;text-align:right}
 .meta .ml-type{display:block;margin-top:10px;color:var(--teal);font-size:14px;line-height:1.45}
+
+/* reading focus: the part you're reading stays sharp, the rest softly recedes */
+.focus-unit{transition:opacity .45s ease,filter .45s ease}
+.focus-unit.dim{opacity:.35;filter:blur(1.6px)}
+.focus-unit.dim:hover,.focus-unit.dim:focus-within{opacity:1;filter:none}
+@media (prefers-reduced-motion:reduce){.focus-unit{transition:none}}
+@media print{.focus-unit.dim{opacity:1;filter:none}}
