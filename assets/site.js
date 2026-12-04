@@ -27,15 +27,13 @@
 
 })();
 
-// Reading focus: the section nearest the reading line stays crisp.
-// Project rows and smaller toolkit/education blocks are handled separately.
+// Reading focus: keep every column in multi-column sections sharp together.
+// Only individual experience/project entries get their own focus.
 (() => {
   const units = [...document.querySelectorAll(
     '#experience .sec-head, #experience .project, ' +
     '#work .sec-head, #work .project, ' +
-    '#toolkit .sec-head, #toolkit .kit > div, ' +
-    '#education .sec-head, #education .two > div, ' +
-    '#sky-how .sec-head, #sky-how .how > div, #contact'
+    '#toolkit, #education, #sky-how, #contact'
   )];
   if (!units.length) return;
   const hero = document.querySelector('.sky');
