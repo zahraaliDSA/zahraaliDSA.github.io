@@ -1,0 +1,29 @@
+name: Import reconstructed portfolio milestones
+on:
+  push:
+    branches: [main]
+    paths:
+      - import/portfolio-history.bundle
+
+permissions:
+  contents: write
+
+jobs:
+  import-history:
+    if: github.event.head_commit.message == 'import portfolio history bundle'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the full bootstrap history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify bundle, preserve bootstrap, and publish the dated commits
+        shell: bash
+        run: |
+          set -euo pipefail
+          git bundle verify import/portfolio-history.bundle
+          git push origin HEAD:refs/heads/archive/portfolio-import-bootstrap
+          git fetch import/portfolio-history.bundle refs/heads/main:refs/heads/dated-portfolio
+          echo "Importing these historical milestones:"
+          git log dated-portfolio --reverse --pretty='%h %ad %s' --date=short
+          git push --force-with-lease origin dated-portfolio:refs/heads/main
