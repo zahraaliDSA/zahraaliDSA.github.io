@@ -59,14 +59,14 @@
     <h2>The question</h2>
     <div class="prose">
       <p>Gravitational-wave detectors record mostly noise. A real signal from merging black holes is a faint "chirp" that rises in frequency, and it's buried in that noise. Every method for finding it carries assumptions about what a real signal looks like.</p>
-      <p>Beyond which method finds the most signals, I wanted to see <strong>how each one fails</strong>: at what signal strength it stops noticing, what it costs in false alarms, and what happens when the signal's shape changes.</p>
+      <p>I wanted to see <strong>how each one fails</strong>: when it starts missing weaker signals, how many false alarms it makes and what happens when the chirp shape changes.</p>
     </div>
   </section>
 
   <section class="case-sec">
     <h2>What I did</h2>
     <div class="prose">
-      <p>This was an independent project. I designed the experiment, built the data pipeline, trained and calibrated the four detectors, ran the stress test and wrote up the limits. Everything is reproducible from the code in the repository.</p>
+      <p>I did this project on my own. I wrote the experiment, prepared the data, trained and tested the four methods, and checked what happened with unfamiliar chirps. The code and results are in the repository.</p>
     </div>
   </section>
 
@@ -169,7 +169,7 @@
         <li><strong>Use real physics.</strong> Swap the chirps for physically generated merger waveforms across masses and spins, and add the second detector (Livingston) with coincidence and time-slide background estimates.</li>
         <li><strong>Test other conditions.</strong> Repeat across other observing periods and noise conditions, and bootstrap by independent time blocks.</li>
       </ol>
-      <p>The same question applies well beyond astronomy. Any monitoring system, from fraud detection to AI quality checks, has a point where it stops noticing, and it can look great right up until the inputs change.</p>
+      <p>It made me think about other detection tools too. Something can work well on the examples you expect and struggle as soon as the inputs change.</p>
     </div>
   </section>
 
